@@ -1,4 +1,5 @@
 import { useForm } from 'react-hook-form';
+import { login } from '../api/auth';
 
 function Login () {
     const {
@@ -9,6 +10,11 @@ function Login () {
 
 
     const onSubmit = async (data) => {
+        try {
+            await login(data.username, data.password);
+        } catch (error) {
+            console.log(error.response?.data?.message);
+        }
         console.log(data)
     };
 
