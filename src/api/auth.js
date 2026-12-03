@@ -10,7 +10,7 @@ export const login = async (username, password) => {
     });
 
     // Guardamos el token para usarlo después
-    localStorage.setItem('token', response.data.accessToken);
+    sessionStorage.setItem('token', response.data.accessToken);
 
     return response.data;
 };
@@ -18,11 +18,11 @@ export const login = async (username, password) => {
 
 // PERFIL: envía el token para obtener los datos del usuario
 export const getPerfil = async () => {
-    const token = localStorage.getItem('token');
+    const token = sessionStorage.getItem('token');
 
     const response = await axios.get(`${URL}/auth/me`, {
         headers: {
-        Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${token}`,
         },
     });
 
